@@ -1,0 +1,496 @@
+/* Day 2: The Olive Table design system
+   Palette: forest green (primary), warm terracotta (accent), warm cream (neutral).
+   Menu item cards are intentionally left for Day 3.
+*/
+
+:root {
+    --color-primary: #244A3A;
+    --color-accent: #C66A45;
+    --color-neutral: #F7F4EC;
+    --color-text: #26332D;
+    --color-white: #FFFFFF;
+
+    --font-family: Arial, Helvetica, sans-serif;
+
+    --text-small: 0.875rem;
+    --text-body: 1rem;
+    --text-large: 1.25rem;
+    --heading-small: 1.5rem;
+    --heading-medium: 2rem;
+    --heading-large: 3rem;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+
+    --content-width: 1100px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-neutral);
+}
+
+header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: var(--heading-large);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+}
+
+header > p {
+    margin: var(--space-xs) 0 var(--space-md);
+    font-size: var(--text-large);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 4px;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    outline: none;
+}
+
+main {
+    width: min(100% - 2rem, var(--content-width));
+    margin: 0 auto;
+}
+
+main > section {
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid #D8D4C9;
+}
+
+h2 {
+    color: var(--color-primary);
+    font-size: var(--heading-medium);
+    line-height: 1.25;
+    margin: 0 0 var(--space-sm);
+}
+
+h3 {
+    color: var(--color-primary);
+    font-size: var(--heading-small);
+    line-height: 1.3;
+}
+
+p,
+li {
+    font-size: var(--text-body);
+}
+
+#home {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    margin: var(--space-lg) calc(-1 * var(--space-md)) 0;
+    padding: var(--space-xl) var(--space-md);
+    border-radius: 10px;
+    border-bottom: 0;
+}
+
+#home h2 {
+    color: var(--color-white);
+    font-size: var(--heading-large);
+    max-width: 760px;
+    margin: 0 auto var(--space-sm);
+}
+
+#home p {
+    max-width: 620px;
+    margin: 0 auto var(--space-md);
+    font-size: var(--text-large);
+}
+
+#home button {
+    border: 0;
+    border-radius: 5px;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 700;
+    padding: 0.85rem 1.5rem;
+    cursor: pointer;
+}
+
+#home button:hover,
+#home button:focus-visible {
+    background-color: #A95132;
+    outline: 3px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+#about p {
+    max-width: 800px;
+}
+
+#hours ul {
+    padding-left: var(--space-md);
+}
+
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: var(--space-lg) var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+footer p {
+    margin: var(--space-xs) 0;
+}
+
+@media (max-width: 600px) {
+    header h1,
+    #home h2 {
+        font-size: 2.25rem;
+    }
+
+    nav ul {
+        gap: var(--space-xs);
+    }
+
+    #home {
+        margin-top: var(--space-md);
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    main > section {
+        padding: var(--space-md) 0;
+    }
+}
+
+
+/* DAY 3: FLEXBOX NAVIGATION AND CSS GRID MENU CARDS */
+
+.header-container {
+    width: min(100%, var(--content-width));
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.logo {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: var(--heading-small);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.header-container nav ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.menu-intro {
+    margin-bottom: var(--space-md);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--color-white);
+    border: 1px solid #E2DED4;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(38, 51, 45, 0.08);
+}
+
+.menu-card h3 {
+    margin-top: 0;
+    margin-bottom: var(--space-xs);
+}
+
+.menu-card p {
+    margin-top: 0;
+}
+
+.menu-card .menu-price {
+    margin: auto 0 0;
+    padding-top: var(--space-sm);
+    color: var(--color-accent);
+    font-size: var(--text-large);
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header-container {
+        flex-direction: column;
+    }
+
+    .header-container nav ul {
+        justify-content: center;
+    }
+}
+
+
+/* =========================================
+   DAY 4: RESPONSIVE DESIGN - MOBILE FIRST
+   The Olive Table
+========================================= */
+
+/* Prevent intrinsic content from stretching the layout */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+main,
+section,
+.header-container,
+.menu-grid,
+.menu-card {
+    min-width: 0;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Desktop: three menu columns */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.menu-card h3,
+.menu-card p {
+    overflow-wrap: break-word;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.logo {
+    min-width: 0;
+}
+
+/* Tablet: two columns */
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header-container {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header-container nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile and small tablets */
+@media (max-width: 767px) {
+    header {
+        padding: var(--space-md) var(--space-sm);
+    }
+
+    main {
+        width: calc(100% - 32px);
+    }
+
+    main > section {
+        padding: var(--space-md) 0;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .menu-card {
+        padding: 16px;
+    }
+
+    .menu-card h3 {
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+
+    .menu-card p {
+        font-size: var(--text-small);
+        line-height: 1.55;
+    }
+
+    #home h1 {
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+        line-height: 1.2;
+    }
+
+    #home p {
+        font-size: 1rem;
+    }
+
+    .header-container nav ul {
+        gap: 8px;
+    }
+
+    .header-container nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 12px;
+    }
+
+    .hero-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 22px;
+        text-align: center;
+    }
+}
+
+/* Small phones: one column, stacked navigation */
+@media (max-width: 480px) {
+    .menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .menu-card {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .header-container {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .logo {
+        white-space: normal;
+        font-size: 1.5rem;
+        overflow-wrap: anywhere;
+    }
+
+    .header-container nav {
+        width: 100%;
+    }
+
+    .header-container nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .header-container nav li {
+        width: 100%;
+    }
+
+    .header-container nav a {
+        width: 100%;
+    }
+
+    #home h1 {
+        font-size: 1.75rem;
+        line-height: 1.25;
+    }
+
+    .hero-button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    main {
+        width: calc(100% - 28px);
+    }
+
+    main > section {
+        padding: 20px 0;
+    }
+
+    footer {
+        padding: var(--space-md) var(--space-sm);
+        overflow-wrap: anywhere;
+    }
+}

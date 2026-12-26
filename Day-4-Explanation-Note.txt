@@ -1,0 +1,13 @@
+Day 4 – Responsive Design Explanation
+
+I made The Olive Table responsive using CSS media queries and flexible sizing.
+
+Breakpoints:
+- Above 900px: the menu displays in three columns for desktop.
+- 768px to 900px: the menu displays in two columns for tablets.
+- 481px to 767px: the menu remains in two columns with smaller spacing and typography.
+- 480px and below: the menu changes to one column and the navigation stacks vertically.
+
+The hero heading scales down on smaller screens. Navigation links have comfortable touch areas, and the menu call-to-action has a minimum height of 48px. Cards use min-width: 0 and grid columns use minmax(0, 1fr) to help prevent content from forcing horizontal overflow.
+
+Testing still needs to be completed in the browser at 360px, 400px, 768px and desktop width. The browser's document scrollWidth should be compared with clientWidth at 360px to confirm there is no horizontal scrolling.
